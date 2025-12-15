@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>GOOGLE ULTRA MAX – L’Univers Google</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--blue:#4285F4;
+--red:#EA4335;
+--yellow:#FBBC05;
+--green:#34A853;
+--gray:#f1f3f4;
+--dark:#202124;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--gray);
+color:var(--dark);
+scroll-behavior:smooth;
+overflow-x:hidden;
+}
+
+body.dark{background:#121212;color:#eee;}
+
+/* ===== INTRO ===== */
+.intro{
+position:fixed;
+inset:0;
+background:linear-gradient(120deg,var(--blue),var(--red),var(--yellow),var(--green));
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+z-index:9999;
+animation:introFade 4s forwards;
+}
+
+.intro h1{
+font-size:80px;
+animation:introPulse 2s infinite;
+}
+
+.intro p{
+font-size:22px;
+margin-top:20px;
+}
+
+@keyframes introFade{
+0%{opacity:1;}
+85%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+@keyframes introPulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+/* ===== BACKGROUND ===== */
+.bg-animated{
+position:fixed;
+inset:0;
+z-index:-1;
+overflow:hidden;
+}
+
+.bg-animated span{
+position:absolute;
+width:14px;
+height:14px;
+border-radius:50%;
+opacity:.15;
+animation:floatBg linear infinite;
+}
+
+.bg-animated span:nth-child(1){left:10%;background:var(--blue);animation-duration:18s;}
+.bg-animated span:nth-child(2){left:30%;background:var(--red);animation-duration:22s;}
+.bg-animated span:nth-child(3){left:50%;background:var(--yellow);animation-duration:26s;}
+.bg-animated span:nth-child(4){left:70%;background:var(--green);animation-duration:20s;}
+.bg-animated span:nth-child(5){left:90%;background:var(--blue);animation-duration:24s;}
+
+@keyframes floatBg{
+from{transform:translateY(110vh);}
+to{transform:translateY(-20vh);}
+}
+
+/* ===== HEADER ===== */
+header{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+background:linear-gradient(120deg,var(--blue),var(--red),var(--yellow),var(--green));
+background-size:600% 600%;
+animation:bgMove 6s linear infinite;
+will-change:transform;
+}
+
+header h1{
+font-size:100px;
+animation:titleFloat 3s ease-in-out infinite;
+transition:.4s;
+}
+
+header h1:hover{transform:scale(1.05);}
+
+header p{
+font-size:24px;
+margin-top:20px;
+animation:pFloat 3s ease-in-out infinite;
+}
+
+header button{
+margin-top:50px;
+padding:20px 45px;
+border:none;
+border-radius:50px;
+font-weight:800;
+cursor:pointer;
+}
+
+/* ===== NAV ===== */
+nav{
+position:sticky;
+top:0;
+background:white;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:18px;
+z-index:10;
+}
+
+body.dark nav{background:#1f1f1f;}
+
+nav a{text-decoration:none;font-weight:800;color:inherit;}
+
+/* ===== SECTIONS ===== */
+section{
+padding:140px 20px;
+max-width:1200px;
+margin:auto;
+opacity:0;
+transform:translateY(80px);
+filter:blur(6px);
+transition:1.2s ease;
+will-change:transform;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+filter:blur(0);
+}
+
+h2{
+font-size:52px;
+margin-bottom:45px;
+background:linear-gradient(90deg,var(--blue),var(--red),var(--yellow),var(--green));
+background-size:400% 400%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientText 4s linear infinite;
+position:relative;
+transition:.4s;
+}
+
+h2:hover{
+text-shadow:0 0 25px rgba(255,255,255,.6);
+transform:scale(1.03);
+}
+
+h2::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-14px;
+height:7px;
+width:100%;
+background:linear-gradient(90deg,var(--blue),var(--red),var(--yellow),var(--green));
+animation:linePulse 2s infinite;
+}
+
+p{
+font-size:20px;
+line-height:2;
+margin-bottom:25px;
+}
+
+/* ===== CONCLUSION ===== */
+.conclusion{
+background:linear-gradient(120deg,var(--blue),var(--green));
+color:white;
+text-align:center;
+padding:160px 20px;
+opacity:0;
+transform:translateY(80px);
+filter:blur(6px);
+transition:1.2s ease;
+will-change:transform;
+}
+
+.conclusion.show{
+opacity:1;
+transform:translateY(0);
+filter:blur(0);
+}
+
+/* ===== CINEMATIC END ===== */
+.cinematic-end{
+position:fixed;
+inset:0;
+background:black;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:42px;
+letter-spacing:2px;
+opacity:0;
+pointer-events:none;
+z-index:99999;
+transition:opacity 3s ease;
+}
+
+.cinematic-end.show{opacity:1;}
+
+.cinematic-end p{
+font-size:20px;
+margin-top:25px;
+opacity:.8;
+}
+
+footer{text-align:center;padding:80px 20px;}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes titleFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-25px);}
+}
+
+@keyframes pFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+@keyframes gradientText{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes linePulse{
+0%{opacity:.3;}
+50%{opacity:1;}
+100%{opacity:.3;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+<h1>Bienvenue</h1>
+<p>Entrez dans l’univers Google</p>
+</div>
+
+<div class="bg-animated">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<header>
+<h1>Google</h1>
+<p>L’univers numérique le plus puissant, le plus intelligent et le plus influent</p>
+<button onclick="window.scrollTo({top:window.innerHeight,behavior:'smooth'})">
+Entrer dans l’expérience Google
+</button>
+</header>
+
+<nav>
+<a href="#histoire">HISTOIRE</a>
+<a href="#evolution">ÉVOLUTION</a>
+<a href="#services">SERVICES</a>
+<a href="#ia">IA</a>
+</nav>
+
+<section id="histoire">
+<h2>L’histoire de Google</h2>
+<p>Google est une entreprise américaine fondée en 1998 par Larry Page et Sergey Brin, deux étudiants de l’université de Stanford.</p>
+<p>À l’origine, Google était un projet universitaire appelé « BackRub ». Ce projet avait pour objectif d’analyser les liens entre les pages web afin de fournir des résultats de recherche plus pertinents.</p>
+<p>Contrairement aux moteurs de recherche de l’époque, Google proposait une interface très simple, rapide et efficace. Cette simplicité a rapidement séduit les utilisateurs du monde entier.</p>
+<p>Le nom « Google » vient du mot mathématique « googol », qui représente un nombre très grand, symbolisant l’immense quantité d’informations sur Internet.</p>
+<p>En quelques années seulement, Google est devenu le moteur de recherche le plus utilisé au monde.</p>
+</section>
+
+<section id="evolution">
+<h2>Évolution de Google</h2>
+<p>Depuis sa création, Google n’a cessé d’évoluer.</p>
+<p>En 2000, l’entreprise lance Google AdWords, un système de publicité qui permet de financer ses services gratuits.</p>
+<p>En 2006, Google rachète YouTube, ce qui marque son entrée dans le monde de la vidéo en ligne.</p>
+<p>Plus tard, Google développe Android, un système d’exploitation mobile utilisé aujourd’hui par des milliards de personnes.</p>
+<p>En 2015, Google crée la société Alphabet afin de mieux organiser ses différents projets.</p>
+</section>
+
+<section id="services">
+<h2>Services Google</h2>
+<p>Google propose de nombreux services utilisés quotidiennement par des millions de personnes.</p>
+<p>Gmail permet d’envoyer et de recevoir des courriels gratuitement.</p>
+<p>Google Maps aide les utilisateurs à trouver des lieux, des itinéraires et des informations sur le trafic.</p>
+<p>YouTube est la plus grande plateforme de vidéos en ligne au monde.</p>
+<p>Google Drive permet de stocker et partager des fichiers en ligne.</p>
+<p>Google Docs, Sheets et Slides facilitent le travail collaboratif.</p>
+</section>
+
+<section id="ia">
+<h2>Intelligence Artificielle</h2>
+<p>L’intelligence artificielle joue un rôle très important chez Google.</p>
+<p>Elle est utilisée pour améliorer les résultats de recherche, la traduction automatique, la reconnaissance vocale et les recommandations personnalisées.</p>
+<p>Grâce à l’IA, Google Assistant peut comprendre les questions des utilisateurs et y répondre de manière intelligente.</p>
+<p>Dans le futur, Google souhaite utiliser l’intelligence artificielle pour résoudre des problèmes complexes et améliorer la vie quotidienne des êtres humains.</p>
+</section>
+
+<div class="conclusion">
+<h2>Conclusion</h2>
+<p>Pour conclure, Google est bien plus qu’un simple moteur de recherche. C’est une entreprise qui a profondément changé la manière dont les humains utilisent Internet et la technologie.</p>
+<p>Grâce à ses services innovants, son intelligence artificielle et sa vision du futur, Google continue d’influencer le monde numérique.</p>
+<p>Son objectif principal reste de rendre l’information accessible à tous, partout et à tout moment.</p>
+</div>
+
+<footer>
+<p>🔥 Projet académique – Google ULTRA MAX 🔥</p>
+</footer>
+
+<div class="cinematic-end" id="cinematicEnd">
+<div>Merci d’avoir exploré Google</div>
+<p>L’avenir du numérique commence ici</p>
+</div>
+
+<script>
+/* SHOW SECTIONS */
+const elements=document.querySelectorAll("section,.conclusion");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add("show");}
+});
+},{threshold:.2});
+elements.forEach(el=>observer.observe(el));
+
+/* MOUSE PARALLAX */
+document.addEventListener("mousemove",e=>{
+const x=(e.clientX/window.innerWidth-.5)*10;
+const y=(e.clientY/window.innerHeight-.5)*10;
+document.querySelectorAll("header,section,.conclusion").forEach(el=>{
+el.style.transform=`translate(${x}px,${y}px)`;
+});
+});
+
+/* CINEMATIC END */
+let end=false;
+window.addEventListener("scroll",()=>{
+if(end) return;
+if(window.innerHeight+window.scrollY>=document.body.offsetHeight-5){
+end=true;
+document.getElementById("cinematicEnd").classList.add("show");
+}
+});
+</script>
+
+</body>
+</html>
